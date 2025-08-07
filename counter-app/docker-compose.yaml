@@ -1,0 +1,30 @@
+name: myapp
+services:
+    # web-fe will be builded from scratch we don't have already prepared image.
+    web-fe:
+      build: .
+      command: python app.py
+      ports:
+         - target: 5000
+           published: 5000
+      networks:
+         - frontend-net
+         - backend-net
+      volumes:
+         - type: volume
+           source: counter-vol
+           target: /code
+    redis:
+      image: "redis:alpine"
+      networks:
+        backend-net:    
+
+networks:
+    frontend-net:
+    backend-net:
+        internal: true
+
+volumes:
+    counter-vol:          
+
+

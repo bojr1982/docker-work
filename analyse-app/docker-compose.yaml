@@ -1,0 +1,28 @@
+services:
+    # web-fe will be builded from scratch we don't have already prepared image.
+    web-fe:
+      build: ./analyse-fr
+      ports:
+         - target: 80
+           published: 80
+      networks:
+         - frontend-net
+         - backend-net
+      # volumes:
+      #    - type: volume
+      #      source: counter-vol
+      #      target: /code
+    # redis:
+    #   image: "redis:alpine"
+    #   networks:
+    #     backend-net:    
+
+networks:
+    frontend-net:
+    backend-net:
+        internal: true
+
+# volumes:
+#     counter-vol:          
+
+
